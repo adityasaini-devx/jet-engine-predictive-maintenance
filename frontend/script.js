@@ -1,4 +1,4 @@
-const API_URL = "https://jet-engine-predictive-maintenance.onrender.com";
+const API_URL = "https://jet-engine-predictive-maintenance.onrender.com/predict";
 
 // Full realistic NASA FD001 sensor snapshots for Healthy, Warning, and Critical states
 const presets = {
