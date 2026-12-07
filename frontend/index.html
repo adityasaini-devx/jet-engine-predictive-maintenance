@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA Jet Engine Predictive Maintenance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✈️ Jet Engine RUL Predictor</h1>
+      <p>NASA C-MAPSS (FD001) • Gradient Boosting Pipeline (Test RMSE: 18.98 cycles)</p>
+    </header>
+
+    <!-- One-click presets so recruiters can test all 3 states easily -->
+    <div class="presets">
+      <span>Load Sample Engine:</span>
+      <button type="button" onclick="loadPreset('healthy')">Healthy Engine</button>
+      <button type="button" onclick="loadPreset('warning')">Warning Engine</button>
+      <button type="button" onclick="loadPreset('critical')">Critical Engine</button>
+    </div>
+
+    <div class="grid">
+      <!-- Left: Key Sensor Inputs -->
+      <form id="predict-form" class="card">
+        <h2>Key Drifting Sensors</h2>
+
+        <label>Sensor 2 (LPC Outlet Temp)
+          <input type="number" step="0.01" id="s_2" value="642.50" required />
+        </label>
+
+        <label>Sensor 4 (LPT Outlet Temp)
+          <input type="number" step="0.01" id="s_4" value="1400.60" required />
+        </label>
+
+        <label>Sensor 11 (HPC Static Pressure)
+          <input type="number" step="0.01" id="s_11" value="47.47" required />
+        </label>
+
+        <label>Sensor 12 (Fuel Flow Ratio)
+          <input type="number" step="0.01" id="s_12" value="521.66" required />
+        </label>
+
+        <button type="submit" class="predict-btn">Predict Remaining Useful Life</button>
+      </form>
+
+      <!-- Right: Live Prediction Output -->
+      <div class="card result-card">
+        <h2>Engine Health Status</h2>
+
+        <div id="status-badge" class="badge healthy">Healthy</div>
+
+        <div class="rul-display">
+          <span id="rul-value">--</span>
+          <small>cycles remaining</small>
+        </div>
+
+        <div class="bar-track">
+          <div id="health-bar" class="bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <p id="action-text" class="action-text">
+          Click "Predict Remaining Useful Life" to run the model.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
